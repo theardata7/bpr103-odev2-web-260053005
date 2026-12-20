@@ -1,0 +1,63 @@
+* {box-sizing:border-box}
+:root {--yesil:#123d36; --kagit:#faf8f0; --cizgi:#d8d9cc}
+body {margin:0; background:var(--kagit); color:var(--yesil); font:16px/1.5 Arial,sans-serif}
+main, header, footer {width:min(92%,1240px); margin:auto}
+header,.satir,#kategoriler,#secimler {display:flex; align-items:center; gap:8px}
+header {justify-content:space-between; padding:20px 0}
+header strong {font:italic 32px Georgia,serif; letter-spacing:-1px}
+header span,small {font:bold 10px Arial; letter-spacing:1.6px; text-transform:uppercase}
+.hero {position:relative; isolation:isolate; overflow:hidden; border-radius:22px; background:#173c34 url('./fizz.jpg') 85% center/cover; color:white; padding:210px 24px 32px}
+.hero:before {content:''; position:absolute; inset:0; background:linear-gradient(transparent 18%,#092b2588 52%,#092b25ee); z-index:-1}
+.hero small {color:#ffe1ac}
+h1,h2,h3 {font:normal 46px/1.05 Georgia,serif; letter-spacing:-1.6px; margin:12px 0}
+.hero p {max-width:340px; margin:0 0 24px}
+button,a,input {font:inherit; color:inherit; border-radius:32px}
+button,a {display:inline-block; cursor:pointer; background:transparent; border:1px solid var(--cizgi); padding:10px 15px; font-size:14px; text-decoration:none; transition:background .2s}
+a {background:var(--kagit); color:var(--yesil); padding:13px 23px}
+button:hover,a:hover {background:#efe6d1}
+.secili,.secili:hover,form button {background:var(--yesil); color:white}
+form button:hover {background:#27574f}
+button:disabled {cursor:wait}
+#menu {padding:32px 0; display:grid; grid-template-columns:minmax(0,1fr); gap:16px}
+h2 {margin:0}
+form label {position:absolute; width:1px; height:1px; overflow:hidden}
+.satir {border:1px solid var(--cizgi); padding:4px; border-radius:36px; background:white}
+input[type=search] {width:100%; min-width:0; padding:7px 15px; border:none}
+input[type=checkbox] {width:17px; height:17px; accent-color:var(--yesil); vertical-align:middle}
+#kategoriler,#secimler {flex-wrap:wrap}
+#secimler {font-size:14px; border-top:1px solid var(--cizgi); padding-top:16px}
+#secimler label {margin-right:10px}
+#kur,code {margin:0; font-size:12px; color:#526760; overflow-wrap:anywhere}
+code {margin-top:-10px}
+#liste {display:grid; gap:16px}
+article {display:flex; flex-direction:column; padding:26px; background:#fffefa; border:1px solid #e5e2d7; border-radius:16px}
+article small {color:#a24a2b}
+h3 {font-size:28px; letter-spacing:-.8px}
+article p {color:#59655e; font-size:15px; margin:0 0 26px; flex:1}
+article strong {border-top:1px solid #ece8da; padding-top:16px; font-size:18px}
+article span,em {font:13px Arial; color:#526760}
+em {margin-top:8px}
+.tukendi {opacity:.62}
+footer {text-align:center; padding:24px 0; font-size:13px; border-top:1px solid var(--cizgi)}
+@media(min-width:700px) {
+  header strong {font-size:40px}
+  .hero {padding:72px 6%; background-position:center 54%}
+  .hero:before {background:linear-gradient(90deg,#071f1ad9,transparent 72%)}
+  h1 {font-size:clamp(54px,6vw,88px); letter-spacing:-3px}
+  #menu {grid-template-columns:1fr 340px; padding-top:44px; gap:20px}
+  #menu>* {grid-column:1/-1}
+  #menu h2 {grid-column:1}
+  #menu form {grid-column:2}
+  #secimler button:first-of-type {margin-left:auto}
+  #liste {grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1050px) {
+  #liste {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:699px) {
+  #kategoriler {display:grid; grid-template-columns:repeat(6,1fr)}
+  #kategoriler button {grid-column:span 2; padding:11px 3px; font-size:13px}
+  #kategoriler button:nth-child(n+4) {grid-column:span 3}
+  #secimler {display:grid; grid-template-columns:1fr 1fr}
+  #secimler label {grid-column:1/-1}
+}
