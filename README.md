@@ -1,0 +1,28 @@
+# BPR 103 Ödev 2 – Kafe Sipariş Sistemi
+
+- Ders Kodu: BPR 103
+- Ders Adı: Web Tasarımı ve Kodlama
+- Dönem: 2026-2027 Güz
+- Öğretim Elemanı: Öğr. Gör. Hüseyin Umut Yüksel
+- Ödev No: 2
+- Ödev Adı: Kafe Sipariş Sistemi
+- Öğrenci Adı Soyadı: Arda Ataseven
+- Öğrenci No: 260053005
+- Program: Bilgisayar Programcılığı
+- GitHub Kullanıcı Adı: theardata7
+- GitHub Repo Linki: https://github.com/theardata7/bpr103-odev2-api-260053005, https://github.com/theardata7/bpr103-odev2-web-260053005
+- Yayın Adresi (Ön Yüz): https://theardata7.github.io/bpr103-odev2-web-260053005/
+- API Adresi: Yerel geliştirme için http://localhost:3000
+
+## Velmora Beach Café • İlk gün
+
+Depo ve yayın adresleri planlanan adreslerdir. Bu sürüm yerelde menü incelemek içindir. Node 24.2+ ile klasörde `npm ci` ardından `npm run dev` çalıştırın.
+
+Önce API'yi başlatın. Tarayıcıda http://localhost:5173 adresini açın.
+
+- Kategori, metin araması, stok, vejetaryen seçimi ve fiyat sıralaması sunucuda çalışır.
+- [Frankfurter v2](https://frankfurter.dev/) üzerinden https://api.frankfurter.dev/v2/rates?base=TRY&quotes=EUR,USD çağrılır. Bağlantı yoksa TL kullanılır.
+- Vite ve sade JavaScript kullanıldı. canvas-confetti sonraki sipariş aşaması için kuruldu.
+- Sipariş ve yönetim henüz eklenmedi. Yayın öncesinde API adresi değiştirilip yeniden derlenecek.
+
+Geliştirme desteği ve kapak görseli için ChatGPT kullanıldı.

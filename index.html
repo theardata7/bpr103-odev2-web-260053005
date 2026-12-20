@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Velmora Beach Café · Alanya</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header><strong>✺ Velmora</strong><span>BEACH CAFÉ · ALANYA</span></header>
+  <main>
+    <section class="hero">
+      <div><small>SAHİLDEN BİR İMZA</small><h1>Kızılkule Fizz</h1>
+      <p>Kan portakalı, nar ve taze biberiye. Alanya sıcağına buz gibi bir mola.</p>
+      <a href="#menu">Menüyü keşfet ↓</a></div>
+    </section>
+    <section id="menu">
+      <h2>Menü</h2>
+      <form id="arama"><label for="ara">Ürün ara</label>
+        <div class="satir"><input id="ara" type="search" placeholder="Örn. limon"><button>Ara</button></div>
+      </form>
+      <div id="kategoriler"></div>
+      <div id="secimler">
+        <label><input type="checkbox" id="vejetaryen"> Yalnızca vejetaryen</label>
+        <label><input type="checkbox" id="stokta"> Yalnızca stokta olanlar</label>
+        <button value="fiyat-artan">Fiyat ↑</button><button value="fiyat-azalan">Fiyat ↓</button>
+      </div>
+      <p id="kur"></p><code id="yol"></code>
+      <div id="liste" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>BPR103 Ödev 2 | Arda Ataseven | 260053005</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
