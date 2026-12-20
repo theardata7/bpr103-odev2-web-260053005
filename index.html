@@ -1,35 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Velmora Beach Café · Alanya</title>
-  <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velmora Beach Café | Ana Sayfa</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Lora:wght@600;700&amp;display=swap">
+
+    <link rel="icon" type="image/png" href="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png">
+    <script type="module" src="./src/anasayfa.js"></script>
 </head>
 <body>
-  <header><strong>✺ Velmora</strong><span>BEACH CAFÉ · ALANYA</span></header>
-  <main>
-    <section class="hero">
-      <div><small>SAHİLDEN BİR İMZA</small><h1>Kızılkule Fizz</h1>
-      <p>Kan portakalı, nar ve taze biberiye. Alanya sıcağına buz gibi bir mola.</p>
-      <a href="#menu">Menüyü keşfet ↓</a></div>
+   <header class="site-header">
+    <div class="logo">
+        <a href="index.html">
+            <img src="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png"
+                alt="Velmora güneş ve deniz logosu">
+            <span class="logo-yazi">
+                <span class="logo-isim">Velmora</span>
+                <span class="logo-alt">BEACH CAFÉ</span>
+            </span>
+        </a>
+    </div>
+    <button type="button"
+    class="sayfalar-butonu"
+    aria-controls="site-nav"
+    aria-expanded="false">
+    ☰ Sayfalar
+</button>
+<nav id="site-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="menu.html">Menü</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="header-butonlar">
+        <button type="button"
+            id="tema-butonu"
+            class="tema-butonu">
+            Koyu tema
+        </button>
+    </div>
+</header>
+    <main class="anasayfa">
+    <section class="karsilama">
+        <div>
+            <span class="ust-baslik">KLEOPATRA PLAJI · ALANYA</span>
+            <h1>Velmora Beach Café</h1>
+            <p>Denizin kıyısında bir kahve molası.</p>
+            <a class="dugme" href="menu.html">Menüyü incele</a>
+            <a class="dugme" href="iletisim.html">Masa ayırt</a>
+            <p id="durum" class="rozet"></p>
+        </div>
     </section>
-    <section id="menu">
-      <h2>Menü</h2>
-      <form id="arama"><label for="ara">Ürün ara</label>
-        <div class="satir"><input id="ara" type="search" placeholder="Örn. limon"><button>Ara</button></div>
-      </form>
-      <div id="kategoriler"></div>
-      <div id="secimler">
-        <label><input type="checkbox" id="vejetaryen"> Yalnızca vejetaryen</label>
-        <label><input type="checkbox" id="stokta"> Yalnızca stokta olanlar</label>
-        <button value="fiyat-artan">Fiyat ↑</button><button value="fiyat-azalan">Fiyat ↓</button>
-      </div>
-      <p id="kur"></p><code id="yol"></code>
-      <div id="liste" aria-live="polite"></div>
-    </section>
-  </main>
-  <footer>BPR103 Ödev 2 | Arda Ataseven | 260053005</footer>
-  <script type="module" src="/src/main.js"></script>
+    <div class="panel">
+        <section>
+            <h2>Neden biz?</h2>
+            <div class="nedenler">
+                <article>☕<h3>Fincanına göre</h3><p>Çekirdekleri siparişin geldiğinde, seçtiğin demleme yöntemine göre öğütüyoruz.</p></article>
+                <article>🍋<h3>Alanya limonları</h3><p>Limonatamıza sabah sıktığımız limonların kabuğunu da rendeliyoruz.</p></article>
+                <article>🌅<h3>Kıyıda akşam</h3><p>Güneş batarken terasta bir masa seç, çayın yanında dalgaları dinle.</p></article>
+            </div>
+        </section>
+        <section class="oneri">
+            <h2>Günün önerisi</h2>
+            <div id="oneri"></div>
+            <button type="button" id="degistir">Başka öner</button>
+        </section>
+        <section><h2>Öne çıkanlar</h2><div class="kartlar" id="yeniler"></div></section>
+    </div>
+</main>
+<footer>
+    <p>Saray Mahallesi, Kleopatra Plajı, Alanya / Antalya · Her gün 09.00 – 23.00</p>
+    <p>BPR103 Ödev 2 | Arda Ataseven | 260053005</p>
+</footer>
 </body>
 </html>

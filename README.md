@@ -16,7 +16,7 @@
 
 ## Velmora Beach Café • İlk gün
 
-Depo ve yayın adresleri planlanan adreslerdir. Bu sürüm yerelde menü incelemek içindir. Node 24.2+ ile klasörde `npm ci` ardından `npm run dev` çalıştırın.
+Velmora menüsü 13 kategoride 168 ürün içerir. Ödev 2 fiyat tavanı nedeniyle 48 fiyat 2000 TL ile sınırlandı. Node 24.2+ ile klasörde `npm ci` ardından `npm run dev` çalıştırın.
 
 Önce API'yi başlatın. Tarayıcıda http://localhost:5173 adresini açın.
 
@@ -26,3 +26,7 @@ Depo ve yayın adresleri planlanan adreslerdir. Bu sürüm yerelde menü incelem
 - Sipariş ve yönetim henüz eklenmedi. Yayın öncesinde API adresi değiştirilip yeniden derlenecek.
 
 Geliştirme desteği ve kapak görseli için ChatGPT kullanıldı.
+
+Ödev 1 tasarımı, sepet, rezervasyon ve tema tercihleri uyarlandı. Görseller ilk sitenin herkese açık img klasöründen gelir. İki sitenin tarayıcı kayıtları ayrı tutulur.
+
+GitHub Pages önizlemesi, sunucunun önceden hesapladığı kategori, stok, vejetaryen ve sıralama sonuçlarını kullanır. Serbest arama yerel API ile kullanılabilir. Canlı API hazır olduğunda VITE_API_URL değerini Render kök adresi olarak ayarlayıp npm run build çalıştırın. docs klasörünü main dalına gönderin.
