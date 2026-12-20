@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velmora Beach Café | İletişim</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Lora:wght@600;700&amp;display=swap">
+
+    <link rel="icon" type="image/png" href="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png">
+  <script type="module" crossorigin src="./iletisim-D_EMWtp5.js"></script>
+  <link rel="modulepreload" crossorigin href="./ortak-B3nDv69D.js">
+  <link rel="stylesheet" crossorigin href="./ortak-DVqODFrk.css">
+</head>
+<body>
+   <header class="site-header">
+    <h1 class="logo">
+        <a href="index.html">
+            <img src="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png"
+                alt="Velmora güneş ve deniz logosu">
+            <span class="logo-yazi">
+                <span class="logo-isim">Velmora</span>
+                <span class="logo-alt">BEACH CAFÉ</span>
+            </span>
+        </a>
+    </h1>
+    <button type="button"
+    class="sayfalar-butonu"
+    aria-controls="site-nav"
+    aria-expanded="false">
+    ☰ Sayfalar
+</button>
+<nav id="site-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="menu.html">Menü</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="header-butonlar">
+        <button type="button"
+            id="tema-butonu"
+            class="tema-butonu">
+            Koyu tema
+        </button>
+    </div>
+</header>
+    <main class="iletisim-sayfasi">
+        <section class="iletisim-baslik">
+            <span class="ust-baslik">
+                VELMORA BEACH CAFÉ
+            </span>
+            <h2>Bizimle İletişime Geçin</h2>
+            <p>
+                Akdeniz'in eşsiz manzarasına karşı
+                masanızı şimdiden ayırtın.
+            </p>
+        </section>
+        <div class="iletisim-duzeni">
+            <section class="iletisim-bilgileri">
+                <h2>İletişim Bilgileri</h2>
+                <div class="bilgi-karti">
+                    <h3>📍 Adresimiz</h3>
+                    <p>
+                        Saray Mahallesi, Kleopatra Plajı,
+                        Alanya / Antalya
+                    </p>
+                </div>
+                <div class="bilgi-karti">
+                    <h3>📞 Telefon</h3>
+                    <p>+90 (242) 000 00 00</p>
+                </div>
+                <div class="bilgi-karti">
+                    <h3>✉️ E-posta</h3>
+                    <a href="mailto:info@velmora.example">
+                        info@velmora.example
+                    </a>
+                </div>
+                <div class="bilgi-karti">
+                    <h3>🕒 Çalışma Saatleri</h3>
+                    <p>Pazartesi - Pazar</p>
+                    <p>09.00 - 23.00</p>
+                </div>
+                <img src="https://theardata7.github.io/bpr103-odev1-260053005/img/gece.webp"
+                    alt="Velmora Beach Café gece manzarası"
+                    class="iletisim-gorseli">
+            </section>
+            <section class="rezervasyon">
+                <h2>Masa Ayırtın</h2>
+                <p>
+                    Rezervasyon talebinizi oluşturmak
+                    için aşağıdaki formu doldurun.
+                </p>
+                <ul id="hata-listesi" class="hata-listesi"></ul>
+                <form id="rezervasyon-formu">
+                    <div class="form-grubu">
+                        <label for="ad-soyad">
+                            Ad Soyad
+                        </label>
+                        <input type="text"
+                            id="ad-soyad"
+                            placeholder="Adınızı ve soyadınızı girin"
+                            required>
+                    </div>
+                    <div class="form-grubu">
+                        <label for="eposta">
+                            E-posta Adresi
+                        </label>
+                        <input type="email"
+                            id="eposta"
+                            placeholder="ornek@mail.com"
+                            required>
+                    </div>
+                    <div class="form-satiri">
+                        <div class="form-grubu">
+                            <label for="tarih">
+                                Rezervasyon Tarihi
+                            </label>
+                            <input type="date"
+                                id="tarih"
+                                required>
+                        </div>
+                        <div class="form-grubu">
+                            <label for="kisi-sayisi">
+                                Kişi Sayısı
+                            </label>
+                            <input type="number"
+                                id="kisi-sayisi"
+                                min="1"
+                                max="12"
+                                placeholder="1 - 12"
+                                required>
+                        </div>
+                    </div>
+                    <div class="form-grubu">
+                        <label for="rezervasyon-notu">
+                            Özel Notunuz (İsteğe Bağlı)
+                        </label>
+                        <textarea id="rezervasyon-notu"
+                            rows="5"
+                            placeholder="Özel isteklerinizi yazabilirsiniz..."></textarea>
+                        <p id="karakter-sayaci"
+                            class="karakter-sayaci">
+                            0 / 200
+                        </p>
+                    </div>
+                    <div class="onay-alani">
+                        <input type="checkbox"
+                            id="onay"
+                            required>
+                        <label for="onay">
+                            Kişisel verilerimin rezervasyon için
+                            kullanılmasını kabul ediyorum.
+                        </label>
+                    </div>
+                    <button type="submit"
+                        class="rezervasyon-butonu">
+                        Rezervasyon Talebi Oluştur
+                    </button>
+                </form>
+                <p id="basari-mesaji"
+                    class="basari-mesaji"></p>
+            </section>
+        </div>
+        <section class="son-talepler">
+            <h2>Son Taleplerim</h2>
+            <div id="talep-listesi">
+                <p>Henüz bir rezervasyon talebiniz bulunmuyor.</p>
+            </div>
+        </section>
+    </main>
+<footer>
+    <p>Saray Mahallesi, Kleopatra Plajı, Alanya / Antalya · Her gün 09.00 – 23.00</p>
+    <p>BPR103 Ödev 2 | Arda Ataseven | 260053005</p>
+</footer>
+</body>
+</html>

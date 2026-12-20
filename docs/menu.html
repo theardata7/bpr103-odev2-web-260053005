@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velmora Beach Café | Menü</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Lora:wght@600;700&amp;display=swap">
+
+    <link rel="icon" type="image/png" href="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png">
+  <script type="module" crossorigin src="./menu-DH0hVdlY.js"></script>
+  <link rel="modulepreload" crossorigin href="./ortak-B3nDv69D.js">
+  <link rel="modulepreload" crossorigin href="./api-BEe47dhG.js">
+  <link rel="stylesheet" crossorigin href="./ortak-DVqODFrk.css">
+</head>
+<body>
+   <header class="site-header">
+    <h1 class="logo">
+        <a href="index.html">
+            <img src="https://theardata7.github.io/bpr103-odev1-260053005/img/velmora.png"
+                alt="Velmora güneş ve deniz logosu">
+            <span class="logo-yazi">
+                <span class="logo-isim">Velmora</span>
+                <span class="logo-alt">BEACH CAFÉ</span>
+            </span>
+        </a>
+    </h1>
+    <button type="button"
+    class="sayfalar-butonu"
+    aria-controls="site-nav"
+    aria-expanded="false">
+    ☰ Sayfalar
+</button>
+<nav id="site-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="menu.html">Menü</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+    </nav>
+    <div class="header-butonlar">
+        <button type="button"
+            id="tema-butonu"
+            class="tema-butonu">
+            Koyu tema
+        </button>
+    <a class="dugme" href="#sepet-paneli">Sepetim (<span id="sepet-adet">0</span>)</a>
+    </div>
+</header>
+    <main class="panel">
+    <section class="filtreler">
+        <h2>Menümüz</h2>
+        <p>Ürün görselleri temsilidir.</p>
+        <form id="ara-form"><label for="arama">Ürün ara</label>
+        <input type="search" id="arama" placeholder="Ürün adı veya açıklaması">
+        <button>Ara</button></form>
+        <div id="kategoriler" class="kategoriler"></div>
+        <button type="button" id="vejetaryen" aria-pressed="false">Yalnızca vejetaryen</button>
+        <button id="stokta" aria-pressed="false">Yalnızca stokta olanlar</button>
+        <button id="artan" aria-pressed="false">Fiyat ↑</button>
+        <button id="azalan" aria-pressed="false">Fiyat ↓</button>
+        <p id="kur"></p><small id="yol"></small>
+    </section>
+    <div class="menu-duzeni">
+        <section>
+            <h2>Ürünlerimiz</h2>
+            <p id="ozet" role="status"></p>
+            <div class="kartlar" id="urunler"></div>
+        </section>
+        <aside id="sepet-paneli" class="sepet">
+            <h2>Sepetim</h2>
+            <div id="satirlar"></div>
+            <p id="toplam" role="status"></p>
+            <small>Kesin tutar sipariş onayında gösterilir.</small><br><button type="button" id="bosalt">Sepeti boşalt</button>
+            <p id="uyari" role="alert"></p>
+            <a href="#kategoriler">Ürünlere dön</a>
+        </aside>
+    </div>
+</main>
+<footer>
+    <p>Saray Mahallesi, Kleopatra Plajı, Alanya / Antalya · Her gün 09.00 – 23.00</p>
+    <p>BPR103 Ödev 2 | Arda Ataseven | 260053005</p>
+</footer>
+</body>
+</html>
