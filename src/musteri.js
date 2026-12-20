@@ -1,69 +1,91 @@
-import { kategoriler } from './config.js'
+import { kategoriler, ONIZLEME } from './config.js'
 import { menuYolu, istekGonder } from './api.js'
 import { kurGetir } from './doviz.js'
-import { bul, menuCiz } from './ekran.js'
+import { veriOku, veriKaydet } from './depolama.js'
+import { sepeteEkle, adetArtir, adetAzalt, urunuCikar, sepetToplami } from './sepet.js'
+import { filtreleriCiz, menuyuCiz, sepetiCiz } from './ekran.js'
 
-const secimler = { kategori:'', ara:'', stokta:false, vejetaryen:false, sirala:'' }
-let kur
+const bul = id => document.getElementById(id)
+const secimler = {kategori:'', ara:'', stokta:false, vejetaryen:false, sirala:''}
+const anahtar = 'odev2-velmora-sepet'
+let menu, kur, sepet = []
 
-async function yenile() {
+function sepetiYenile() {
+  sepetiCiz(sepet, menu, sepetToplami(sepet, menu), degistir)
+  veriKaydet(anahtar, sepet)
+  document.dispatchEvent(new Event('sepetGuncellendi'))
+}
+
+function degistir(islem, id) {
+  const islemler = {ekle:sepeteEkle, '+':adetArtir, '−':adetAzalt, 'Çıkar':urunuCikar}
+  const yeni = islem === 'bosalt' ? [] : islemler[islem](sepet, id)
+  bul('uyari').textContent = yeni === sepet ? 'Bir üründen en fazla 10 adet ekleyebilirsiniz.' : ''
+  sepet = yeni
+  sepetiYenile()
+}
+
+async function listele() {
   const yol = menuYolu(secimler)
-  bul('#yol').textContent = 'İstek: ' + yol
-  bul('#liste').textContent = 'Yükleniyor...'
-  const alanlar = document.querySelectorAll('#menu button, #menu input')
-  for (const alan of alanlar) alan.disabled = true
+  const dugmeler = document.querySelectorAll('.filtreler button, .filtreler input')
+  for (const d of dugmeler) d.disabled = true
+  bul('yol').textContent = (ONIZLEME ? 'Kayıtlı menü · ' : 'İstek: ') + yol
+  bul('ozet').textContent = 'Yükleniyor...'
+  bul('urunler').replaceChildren()
   try {
-    const [urunler, kurlar] = await Promise.all([
-      istekGonder(yol), kur === undefined ? kurGetir() : kur
-    ])
-    kur = kurlar
-    bul('#kur').textContent = kur ? 'Kur tarihi · ' + kur.tarih : 'Döviz kurları şu an alınamıyor.'
-    menuCiz(urunler, kur)
+    if (!menu) {
+      const sonuc = await Promise.all([istekGonder('/api/urunler'), kurGetir()])
+      menu = sonuc[0]
+      kur = sonuc[1]
+      bul('kur').textContent = kur ? 'Kur tarihi · ' + kur.tarih : 'Döviz kurları şu an alınamıyor.'
+      const kayit = veriOku(anahtar, [])
+      if (Array.isArray(kayit)) {
+        sepet = kayit.filter(s => s && menu.find(u => u.id === s.urunId && u.stokta)
+          && Number.isInteger(s.adet) && s.adet >= 1 && s.adet <= 10)
+      }
+      sepetiYenile()
+    }
+    const urunler = yol === '/api/urunler' ? menu : await istekGonder(yol)
+    menuyuCiz(urunler, id => degistir('ekle', id), kur)
   } catch (hata) {
-    bul('#liste').textContent = hata.durumKodu ? hata.message : 'Sunucuya ulaşılamıyor. Biraz sonra tekrar deneyin.'
+    bul('ozet').textContent = hata.durumKodu ? hata.message : 'Sunucuya ulaşılamıyor. Biraz sonra tekrar deneyin.'
   } finally {
-    for (const alan of alanlar) alan.disabled = false
+    for (const d of dugmeler) d.disabled = false
   }
 }
 
-function secimiGoster(grup, deger) {
-  for (const dugme of grup.querySelectorAll('button')) {
-    dugme.classList.toggle('secili', dugme.value === deger)
-    dugme.setAttribute('aria-pressed', String(dugme.value === deger))
-  }
+function secili(dugme, durum) {
+  dugme.classList.toggle('secili', durum)
+  dugme.setAttribute('aria-pressed', String(durum))
 }
 
 export function menuBaslat() {
-  const grup = bul('#kategoriler')
-  for (const [kod, ad] of Object.entries({'':'Tümü', ...kategoriler})) {
-    const dugme = document.createElement('button')
-    dugme.value = kod
-    dugme.textContent = ad
-    dugme.addEventListener('click', () => {
-      secimler.kategori = kod
-      secimiGoster(grup, kod)
-      yenile()
-    })
-    grup.append(dugme)
-  }
-  secimiGoster(grup, '')
-  bul('#arama').addEventListener('submit', olay => {
-    olay.preventDefault()
-    secimler.ara = bul('#ara').value.trim()
-    yenile()
+  bul('ara-form').hidden = ONIZLEME
+  bul('bosalt').disabled = true
+  filtreleriCiz({tumu:'Tümü', ...kategoriler}, 'tumu', kod => {
+    secimler.kategori = kod === 'tumu' ? '' : kod
+    for (const d of document.querySelectorAll('.kategoriler button')) secili(d, d.dataset.kategori === kod)
+    listele()
   })
-  for (const kutu of document.querySelectorAll('#secimler input')) {
-    kutu.addEventListener('change', () => {
-      secimler[kutu.id] = kutu.checked
-      yenile()
-    })
+  for (const ad of ['vejetaryen','stokta']) {
+    bul(ad).onclick = () => {
+      secimler[ad] = !secimler[ad]
+      secili(bul(ad), secimler[ad])
+      listele()
+    }
   }
-  for (const dugme of document.querySelectorAll('#secimler button')) {
-    dugme.addEventListener('click', () => {
-      secimler.sirala = secimler.sirala === dugme.value ? '' : dugme.value
-      secimiGoster(bul('#secimler'), secimler.sirala)
-      yenile()
-    })
+  for (const yon of ['artan','azalan']) {
+    bul(yon).onclick = () => {
+      const deger = 'fiyat-' + yon
+      secimler.sirala = secimler.sirala === deger ? '' : deger
+      for (const ad of ['artan','azalan']) secili(bul(ad), secimler.sirala === 'fiyat-' + ad)
+      listele()
+    }
   }
-  yenile()
+  bul('ara-form').onsubmit = olay => {
+    olay.preventDefault()
+    secimler.ara = bul('arama').value.trim()
+    listele()
+  }
+  bul('bosalt').onclick = () => degistir('bosalt')
+  listele()
 }

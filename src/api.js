@@ -1,6 +1,10 @@
-import { API } from './config.js'
+import { API, ONIZLEME } from './config.js'
 
 export async function istekGonder(yol, ayarlar = {}) {
+  if (ONIZLEME) {
+    const { default: veri } = await import('./onizleme.json')
+    return veri.yollar[yol].map(id => veri.urunler[id])
+  }
   const cevap = await fetch(API + yol, ayarlar)
   if (cevap.status === 204) return null
   const veri = await cevap.json()

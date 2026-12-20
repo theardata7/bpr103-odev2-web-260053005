@@ -1,5 +1,3 @@
-import './style.css'
+import './ortak.js'
 import { menuBaslat } from './musteri.js'
-
-console.log(document.querySelector('footer').textContent)
 menuBaslat()

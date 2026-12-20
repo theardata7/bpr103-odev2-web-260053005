@@ -1,4 +1,18 @@
-export const API = 'http://localhost:3000'
+export const API = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+export const ONIZLEME = import.meta.env.PROD && !import.meta.env.VITE_API_URL
+export const GORSELLER = 'https://theardata7.github.io/bpr103-odev1-260053005/img/'
 export const kategoriler = {
-  'soguk-icecek': 'Soğuk içecek', kahve: 'Kahve', tatli: 'Tatlı', atistirmalik: 'Atıştırmalık'
+  "sicak-icecekler": "Sıcak İçecekler",
+  "soguk-icecekler": "Soğuk İçecekler",
+  "kahvaltilar": "Kahvaltılar",
+  "burger-sandvicler": "Burger ve Sandviçler",
+  "pizza-makarnalar": "Pizza ve Makarnalar",
+  "salata-atistirmaliklar": "Salata ve Atıştırmalıklar",
+  "tatlilar": "Tatlılar",
+  "biralar": "Biralar",
+  "saraplar": "Şaraplar ve Şampanyalar",
+  "kokteyller": "Kokteyller",
+  "viskiler": "Viskiler",
+  "rakilar": "Rakılar",
+  "diger-alkoller": "Votka, Cin, Rom ve Tekila"
 }
