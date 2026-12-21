@@ -4,19 +4,23 @@ import { kurGetir } from './doviz.js'
 import { veriOku, veriKaydet } from './depolama.js'
 import { sepeteEkle, adetArtir, adetAzalt, urunuCikar, sepetToplami } from './sepet.js'
 import { filtreleriCiz, menuyuCiz, sepetiCiz } from './ekran.js'
+import { siparisAkisiniBaslat } from './siparis.js'
 
 const bul = id => document.getElementById(id)
 const secimler = {kategori:'', ara:'', stokta:false, vejetaryen:false, sirala:''}
 const anahtar = 'odev2-velmora-sepet'
 let menu, kur, sepet = []
+let istekSuruyor = false
 
 function sepetiYenile() {
-  sepetiCiz(sepet, menu, sepetToplami(sepet, menu), degistir)
+  sepetiCiz(sepet, menu, sepetToplami(sepet, menu), degistir, istekSuruyor)
+  bul('siparis-gonder').disabled = ONIZLEME || istekSuruyor || !sepet.length
   veriKaydet(anahtar, sepet)
   document.dispatchEvent(new Event('sepetGuncellendi'))
 }
 
 function degistir(islem, id) {
+  if (istekSuruyor || !menu) return
   const islemler = {ekle:sepeteEkle, '+':adetArtir, '−':adetAzalt, 'Çıkar':urunuCikar}
   const yeni = islem === 'bosalt' ? [] : islemler[islem](sepet, id)
   bul('uyari').textContent = yeni === sepet ? 'Bir üründen en fazla 10 adet ekleyebilirsiniz.' : ''
@@ -60,6 +64,17 @@ function secili(dugme, durum) {
 
 export function menuBaslat() {
   bul('ara-form').hidden = ONIZLEME
+  siparisAkisiniBaslat(
+    () => sepet,
+    durum => {
+      istekSuruyor = durum
+      sepetiYenile()
+    },
+    () => {
+      sepet = []
+      sepetiYenile()
+    }
+  )
   bul('bosalt').disabled = true
   filtreleriCiz({tumu:'Tümü', ...kategoriler}, 'tumu', kod => {
     secimler.kategori = kod === 'tumu' ? '' : kod

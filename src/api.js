@@ -1,7 +1,7 @@
 import { API, ONIZLEME } from './config.js'
 
 export async function istekGonder(yol, ayarlar = {}) {
-  if (ONIZLEME) {
+  if (ONIZLEME && (yol === "/api/urunler" || yol.startsWith("/api/urunler?"))) {
     const { default: veri } = await import('./onizleme.json')
     return veri.yollar[yol].map(id => veri.urunler[id])
   }
@@ -23,4 +23,16 @@ export function menuYolu(secimler) {
     if (deger) sorgu.append(ad, deger)
   }
   return '/api/urunler' + (sorgu.size ? '?' + sorgu : '')
+}
+
+export function siparisGonder(masaNo, kalemler) {
+  return istekGonder('/api/siparisler', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({masaNo, kalemler})
+  })
+}
+
+export function siparisSorgula(id) {
+  return istekGonder('/api/siparisler/' + encodeURIComponent(id || '0'))
 }

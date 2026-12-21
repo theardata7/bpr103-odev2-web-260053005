@@ -192,3 +192,34 @@ button:disabled {cursor:not-allowed}
 .urun-karti strong small {display:block;font-weight:400}
 [hidden] {display:none!important}
 .sepet small {display:block}
+
+/* Masa numarası, sunucu onayı ve sipariş takibi */
+.masa-formu, .takip-alani {
+    display: grid;
+    gap: .65rem;
+    border-top: 1px solid var(--ana);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+#takip-form {
+    display: grid;
+    gap: .5rem;
+}
+.masa-formu button, #takip-form button { width: 100%; }
+#siparis-sonuc, #takip-sonuc {
+    display: grid;
+    gap: .4rem;
+    overflow-wrap: anywhere;
+}
+.durum-etiketi {
+    justify-self: start;
+    padding: .3rem .7rem;
+    border-radius: .6rem;
+    font-size: .85rem;
+    background: #fff0d5;
+    color: #684501;
+}
+.durum-etiketi[data-durum="hazir"] { background: #def0df; color: #245f34; }
+.durum-etiketi[data-durum="teslim-edildi"] { background: #dceafa; color: #24496d; }
+.siparis-hata { color: var(--hata); }
+.siparis-kalemleri, ul.siparis-hata { margin: .25rem 0; padding-left: 1.2rem; }

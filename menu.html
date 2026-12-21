@@ -68,6 +68,22 @@
             <p id="toplam" role="status"></p>
             <small>Kesin tutar sipariş onayında gösterilir.</small><br><button type="button" id="bosalt">Sepeti boşalt</button>
             <p id="uyari" role="alert"></p>
+            <form class="masa-formu" id="siparis-form" novalidate>
+                <h3>Masadan sipariş</h3>
+                <label for="masa-no">Masa numarası</label>
+                <input type="number" id="masa-no" min="1" max="30" step="1" placeholder="1–30" required>
+                <button type="submit" id="siparis-gonder" disabled>Siparişi gönder</button>
+                <div id="siparis-sonuc" aria-live="polite"></div>
+            </form>
+            <section class="takip-alani">
+                <h3>Siparişimi takip et</h3>
+                <form id="takip-form" novalidate>
+                    <label for="takip-no">Sipariş numarası</label>
+                    <input id="takip-no" type="number" min="1" step="1" required>
+                    <button type="submit" id="takip-dugme">Sorgula</button>
+                </form>
+                <div id="takip-sonuc" aria-live="polite"></div>
+            </section>
             <a href="#kategoriler">Ürünlere dön</a>
         </aside>
     </div>

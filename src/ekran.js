@@ -63,7 +63,7 @@ export function menuyuCiz(liste, ekle, kur) {
     document.getElementById("ozet").textContent = metin;
 }
 
-export function sepetiCiz(sepet, menu, toplam, degistir) {
+export function sepetiCiz(sepet, menu, toplam, degistir, kilitli = false) {
     const alan = document.getElementById("satirlar");
     alan.textContent = sepet.length ? "" : "Sepetiniz boş.";
     for (const satir of sepet) {
@@ -73,6 +73,7 @@ export function sepetiCiz(sepet, menu, toplam, degistir) {
         for (const islem of ["−", "+", "Çıkar"]) {
             const buton = oge("button", islem);
             buton.setAttribute("aria-label", urun.ad + " " + islem);
+            buton.disabled = kilitli || (islem === "+" && (satir.adet >= 10 || !urun.stokta));
             buton.addEventListener("click", () => degistir(islem, satir.urunId));
             kutu.append(buton);
             if (islem === "−") kutu.append(oge("span", satir.adet));
@@ -81,6 +82,35 @@ export function sepetiCiz(sepet, menu, toplam, degistir) {
     }
     document.getElementById("toplam").textContent = toplam.adet + " ürün · " + fiyat(toplam.tutar);
     document.getElementById("sepet-adet").textContent = toplam.adet;
-    document.getElementById("bosalt").disabled = toplam.adet === 0;
+    document.getElementById("bosalt").disabled = kilitli || toplam.adet === 0;
 }
 
+
+
+const durumMetinleri = {
+    hazirlaniyor: "Hazırlanıyor",
+    hazir: "Hazır",
+    "teslim-edildi": "Teslim edildi"
+};
+
+export function siparisiCiz(alan, siparis) {
+    const durum = oge("strong", durumMetinleri[siparis.durum], "durum-etiketi");
+    durum.dataset.durum = siparis.durum;
+    alan.replaceChildren(oge("strong", "Sipariş No: " + siparis.id), durum,
+        oge("p", "Masa " + siparis.masaNo));
+    const kalemler = oge("ul", "", "siparis-kalemleri");
+    for (const kalem of siparis.kalemler) {
+        kalemler.append(oge("li", kalem.ad + " × " + kalem.adet + " — " + fiyat(kalem.araToplam)));
+    }
+    alan.append(kalemler, oge("strong", "Kesin tutar: " + fiyat(siparis.toplam)));
+}
+
+export function hataListesi(alan, hata) {
+    const metin = hata.durumKodu ? hata.message : "Sunucuya ulaşılamıyor. Biraz sonra tekrar deneyin.";
+    alan.replaceChildren(oge("p", metin, "siparis-hata"));
+    if (hata.ayrintilar?.length) {
+        const liste = oge("ul", "", "siparis-hata");
+        for (const mesaj of hata.ayrintilar) liste.append(oge("li", mesaj));
+        alan.append(liste);
+    }
+}
