@@ -104,3 +104,9 @@ export function menuBaslat() {
   bul('bosalt').onclick = () => degistir('bosalt')
   listele()
 }
+
+export function menuYenile() {
+  if (istekSuruyor) return
+  menu = null
+  listele()
+}

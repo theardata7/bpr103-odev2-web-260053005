@@ -43,7 +43,9 @@
     </div>
 </header>
     <main class="panel">
-    <section class="filtreler">
+    <div class="sekme"><button id="misafir" aria-controls="musteri">Müşteri</button>
+    <button id="ekip" aria-controls="yonetim">Yönetim</button></div>
+    <div id="musteri"><section class="filtreler">
         <h2>Menümüz</h2>
         <p>Ürün görselleri temsilidir.</p>
         <form id="ara-form"><label for="arama">Ürün ara</label>
@@ -86,6 +88,32 @@
             </section>
             <a href="#kategoriler">Ürünlere dön</a>
         </aside>
+    </div>
+</div>
+    <div id="yonetim" hidden>
+      <h2>Menü yönetimi</h2>
+      <p id="bilgi" role="status"></p>
+      <div id="sayilar" aria-live="polite"></div>
+      <details><summary>Kategorilere göre ürün sayıları</summary><div id="dagilim"></div></details>
+      <div class="masalar">
+        <section><h3 id="baslik">Yeni ürün</h3>
+          <div id="mesaj" role="status"></div>
+          <form id="kayit" novalidate>
+            <label>Ürün adı<input name="ad" required></label>
+            <label>Kategori<select name="kategori"></select></label>
+            <label>Fiyat (TL)<input type="number" name="fiyat" required></label>
+            <label>Açıklama<textarea name="aciklama" rows="2"></textarea></label>
+            <label><input name="vejetaryen" type="checkbox"> Vejetaryen</label>
+            <label><input name="stokta" type="checkbox" checked> Stokta</label>
+            <div><button id="kaydet">Ekle</button> <button type="reset">Vazgeç</button></div>
+          </form>
+        </section>
+        <section><h3>Ürün listesi</h3><div id="liste" aria-live="polite"></div></section>
+      </div>
+      <section><h2>Masa siparişleri</h2>
+        <div id="durumlar" class="sekme"></div>
+        <p id="islem" role="status"></p><div id="siparisler" aria-live="polite"></div>
+      </section>
     </div>
 </main>
 <footer>

@@ -223,3 +223,27 @@ button:disabled {cursor:not-allowed}
 .durum-etiketi[data-durum="teslim-edildi"] { background: #dceafa; color: #24496d; }
 .siparis-hata { color: var(--hata); }
 .siparis-kalemleri, ul.siparis-hata { margin: .25rem 0; padding-left: 1.2rem; }
+[hidden] {display:none!important}
+.sekme {display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.sekme button:not(.secili) {background:var(--kart);color:var(--ana);border:1px solid var(--cizgi)}
+.sekme .secili {background:var(--bar);color:white}
+#yonetim {text-align:left;overflow-wrap:anywhere}
+#yonetim h2,#yonetim h3 {margin:.6rem 0}
+#yonetim details {margin:1rem 0;cursor:pointer}
+#sayilar,#dagilim,.masalar,#siparisler {display:grid;gap:.8rem}
+#sayilar,#dagilim {grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr))}
+#sayilar article,.masalar section,#siparisler article {background:var(--zemin);border-radius:1rem;padding:1rem;min-width:0;margin:0}
+#sayilar strong {display:block;font-size:1.65rem;color:var(--ana)}
+#kayit {display:grid;gap:.5rem}
+#kayit input:not([type=checkbox]),#kayit select,#kayit textarea {display:block;width:100%;background:var(--kart);font:inherit;color:inherit;padding:.55rem;border:1px solid var(--cizgi);border-radius:.5rem}
+#kayit input[type=checkbox]{width:auto}
+#liste {max-height:29rem;overflow:auto}
+#liste article {display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.65rem 0;border-bottom:1px solid var(--cizgi)}
+#liste article div {flex:1 1 11rem}
+#liste small{display:block}
+#liste button,#siparisler button{padding:.5rem .8rem;margin:.15rem}
+#yonetim .sil{background:var(--kart);color:var(--hata);border:1px solid currentColor}
+#siparisler {grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+#mesaj,#islem,#bilgi {margin:.5rem 0}
+#mesaj ul {padding-left:1.25rem}
+@media(min-width:850px){.masalar {grid-template-columns:2fr 3fr}}

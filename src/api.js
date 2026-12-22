@@ -36,3 +36,9 @@ export function siparisGonder(masaNo, kalemler) {
 export function siparisSorgula(id) {
   return istekGonder('/api/siparisler/' + encodeURIComponent(id || '0'))
 }
+
+export function degisiklik(yol, method, veri) {
+  return istekGonder(yol, veri ? {
+    method, headers:{'Content-Type':'application/json'}, body:JSON.stringify(veri)
+  } : {method})
+}
