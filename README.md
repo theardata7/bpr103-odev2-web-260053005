@@ -12,9 +12,9 @@
 - GitHub Kullanıcı Adı: theardata7
 - GitHub Repo Linki: https://github.com/theardata7/bpr103-odev2-api-260053005, https://github.com/theardata7/bpr103-odev2-web-260053005
 - Yayın Adresi (Ön Yüz): https://theardata7.github.io/bpr103-odev2-web-260053005/
-- API Adresi: Yerel geliştirme için http://localhost:3000
+- API Adresi: https://bpr103-odev2-api-260053005.onrender.com
 
-## Velmora Beach Café • Geliştirme sürümü
+## Velmora Beach Café • Render ve GitHub Pages
 
 Velmora menüsü 13 kategoride 168 ürün içerir. Ödev 2 fiyat tavanı nedeniyle 48 fiyat 2000 TL ile sınırlandı. Node 24.2+ ile klasörde `npm ci` ardından `npm run dev` çalıştırın.
 
@@ -23,21 +23,21 @@ Velmora menüsü 13 kategoride 168 ürün içerir. Ödev 2 fiyat tavanı nedeniy
 - Kategori, metin araması, stok, vejetaryen seçimi ve fiyat sıralaması sunucuda çalışır.
 - [Frankfurter v2](https://frankfurter.dev/) üzerinden https://api.frankfurter.dev/v2/rates?base=TRY&quotes=EUR,USD çağrılır. Bağlantı yoksa TL kullanılır.
 - Vite ve sade JavaScript kullanıldı. canvas-confetti başarılı sipariş sonrasında kutlama animasyonu oluşturur.
-- Sepet, masa siparişi ve takip ekranı eklenmiştir. Yönetim sekmesi yerel API ile çalışır. Canlı API yayını bekleniyor.
+- Sepet, takip ve yönetim işlemleri Render üzerindeki API ile çalışır.
 
 Geliştirme desteği ve kapak görseli için ChatGPT kullanıldı.
 
 Ödev 1 tasarımı, sepet, rezervasyon ve tema tercihleri uyarlandı. Görseller ilk sitenin herkese açık img klasöründen gelir. İki sitenin tarayıcı kayıtları ayrı tutulur.
 
-GitHub Pages önizlemesi, sunucunun önceden hesapladığı kategori, stok, vejetaryen ve sıralama sonuçlarını kullanır. Serbest arama yerel API ile kullanılabilir. Canlı API hazır olduğunda VITE_API_URL değerini Render kök adresi olarak ayarlayıp npm run build çalıştırın. docs klasörünü main dalına gönderin.
+GitHub Pages yayını için .env.production dosyasında VITE_API_URL tanımlıdır. npm run build ile docs klasörünü oluşturun.
 
 ### Sipariş akışı
 
-Sepet yalnızca ürün numarası ve adetlerini içerir; masa numarası ile birlikte POST isteğiyle API'ye gönderilir. API güncel fiyatla kesin tutarı hesaplar. Başarılı yanıt sonrası sepet boşalır, son sipariş numarası tarayıcıya kaydedilir. Sorgula butonu siparişi API'den tekrar ister. Başarısız işlemde bütün hata mesajları listelenir ve sepet korunur. GitHub Pages üzerindeki kayıtlı menü önizlemesi canlı API kurulmadan sipariş göndermez.
+Sepet yalnızca ürün numarası ve adetlerini içerir; masa numarası ile birlikte POST isteğiyle API'ye gönderilir. API güncel fiyatla kesin tutarı hesaplar. Başarılı yanıt sonrası sepet boşalır, son sipariş numarası tarayıcıya kaydedilir. Sorgula butonu siparişi API'den tekrar ister. Başarısız işlemde bütün hata mesajları listelenir ve sepet korunur.
 
 ## Müşteri ve Yönetim
 
-- Müşteri menüden ürün seçebilir, adedi değiştirebilir ve yerel API ile masasına sipariş verebilir. Son sipariş numarası ve sekme seçimi tarayıcıda saklanır.
+- Müşteri menüden ürün seçebilir, adedi değiştirebilir ve Render API ile masasına sipariş verebilir. Son sipariş numarası ve sekme seçimi tarayıcıda saklanır.
 - Yönetim sekmesi istatistikleri ve kategori dağılımını gösterir. Ürün ekleme, düzenleme ve onaylı silme desteklenir.
 - Masa siparişleri en yeniden eskiye sıralanır. Personel siparişleri durumlarına göre süzebilir, hazırlanan siparişi iptal edebilir veya bir sonraki duruma geçirebilir.
 
